@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: rag
+  docker:
+    compose:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mydatabase
+    username: myuser
+    password: secret
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: never
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: false
+        schema-name: public
+        table-name: document_chunks
+        dimensions: 1024
+        distance-type: COSINE_DISTANCE
+
+rag:
+  embedding:
+    base-url: http://localhost:8001
+    dimensions: 1024
+    username: ${RAG_EMBED_USERNAME:user}
+    password: ${RAG_EMBED_PASSWORD:user123}
+  reranker:
+    base-url: http://localhost:8002
+    enabled: true
+    username: ${RAG_RERANK_USERNAME:user}
+    password: ${RAG_RERANK_PASSWORD:user123}
+  tika:
+    base-url: ${RAG_TIKA_BASE_URL:http://localhost:9998}
+    text-endpoint: ${RAG_TIKA_TEXT_ENDPOINT:/tika}
+    rmeta-endpoint: ${RAG_TIKA_RMETA_ENDPOINT:}
+    username: ${RAG_TIKA_USERNAME:}
+    password: ${RAG_TIKA_PASSWORD:}
+  retrieval:
+    top-k-default: 50
+    rerank-top-n-default: 5
+  qa:
+    system-prompt: |
+      You are an assistant that answers questions about HR and legal policies using the provided context.
+      If the answer is not present in the context, reply that the information is not available.
+  security:
+    admin:
+      username: ${RAG_ADMIN_USERNAME:admin}
+      password: ${RAG_ADMIN_PASSWORD:admin123}
+    user:
+      username: ${RAG_USER_USERNAME:user}
+      password: ${RAG_USER_PASSWORD:user123}
