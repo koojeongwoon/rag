@@ -1,13 +1,7 @@
 package org.tinyquest.rag.embedding;
 
 import org.springframework.ai.document.Document;
-import org.springframework.ai.embedding.AbstractEmbeddingModel;
-import org.springframework.ai.embedding.Embedding;
-import org.springframework.ai.embedding.EmbeddingModel;
-import org.springframework.ai.embedding.EmbeddingRequest;
-import org.springframework.ai.embedding.EmbeddingResponse;
-import org.springframework.ai.embedding.EmbeddingResponseMetadata;
-import org.springframework.ai.embedding.EmbeddingResultMetadata;
+import org.springframework.ai.embedding.*;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 

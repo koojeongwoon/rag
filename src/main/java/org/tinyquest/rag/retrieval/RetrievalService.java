@@ -9,12 +9,7 @@ import org.tinyquest.rag.document.JdbcDocumentRepository;
 import org.tinyquest.rag.embedding.EmbeddingClient;
 import org.tinyquest.rag.reranker.RerankerClient;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 public class RetrievalService {
